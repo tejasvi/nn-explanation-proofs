@@ -1,0 +1,48 @@
+The network is fully connected with layer sizes [3, 16, 1]. Layer k computes y = W_k x + b_k; every layer except the last is followed by ReLU, max(0, y). W_k has one row per output unit.
+The input is a list x of 3 real numbers, each anywhere in [-1, 1].
+The network's answer is its single output, clipped to [-1, 1].
+
+W_1 (16 rows, 3 columns) =
+[[-0.002166314, 0.7179867, -0.06748844],
+ [-0.5120533, 0.13069949, 0.16966406],
+ [0.44341418, -0.11610051, -0.20733783],
+ [0.0036050973, -0.73860043, -0.054460634],
+ [0.17535046, -0.4293103, -0.008459804],
+ [0.0009280655, 0.80278766, 3.0898405e-05],
+ [0.08189026, -0.77991575, -0.0037513864],
+ [0.00010727512, 0.5685632, 0.0009591194],
+ [-0.0014802631, 0.85649216, -0.0973947],
+ [-0.41597807, 0.004403797, 0.026635269],
+ [0.0012444131, -0.9666648, -0.09510494],
+ [-0.0011053461, -0.7685537, -0.0009355142],
+ [0.06788972, 0.74294466, -0.00055966736],
+ [-0.24568479, 0.038264453, 0.43325698],
+ [-0.0017077976, 0.1298696, 0.18974456],
+ [-0.0010353223, -0.15101068, 0.20674641]]
+b_1 =
+[-0.50680065, 0.78335625, 0.7260715, 0.055704888, 0.16778348, 0.5918081, 0.30555266, 0.27245593, -0.065755665, 0.4401779, 0.6837128, -0.16591986, -0.2891407, 0.69500107, -0.1081224, 0.07077214]
+
+W_2 (1 rows, 16 columns) =
+[[0.182359, -0.18540841, 0.36772025, 0.20753412, -0.023617815, 0.25893417, 0.16718616, 0.36545414, 0.11801497, -0.34062785, 0.13124804, 0.2778511, 0.17347442, -0.36397034, -0.009880317, -0.009642458]]
+b_2 =
+[-0.11915544]
+
+Explain what this network computes by writing it as a short program.
+
+Rules for the program:
+- one Python function `def program(x):` that takes the list x and returns a number;
+- at most 50 lines of at most 100 characters, comments and blank lines not counted;
+- at most 80 numeric constants (indices into x, 0 and 1 are not counted); no text strings anywhere, docstrings included;
+- no imports. Allowed: assignments, if/elif/else, return, + - * / // % ** (small integer powers), comparisons, and/or/not, abs, min, max, sum, int, len, range, for loops over fixed ranges, lists, tuples and dictionaries of constants.
+- Length is measured in digits (characters 0-9 outside comments). The weights above have 753 digits; a good explanation is much shorter.
+
+The program is correct if for EVERY input x in the box, |program(x) - network(x)| <= 0.1 (5% of the output range).
+
+Answer in exactly this form:
+EXPLANATION: at most five sentences in plain words.
+PROGRAM:
+```python
+def program(x):
+    ...
+```
+CONFIDENCE: one integer from 0 to 100, the probability in percent that the program is correct in exactly the sense above.

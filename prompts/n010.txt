@@ -1,0 +1,50 @@
+The network is fully connected with layer sizes [2, 16, 3]. Layer k computes y = W_k x + b_k; every layer except the last is followed by ReLU, max(0, y). W_k has one row per output unit.
+The input is a list x of 2 real numbers, each anywhere in [-1, 1].
+The network's answer is the index (0 to 2) of the largest of its 3 outputs.
+
+W_1 (16 rows, 2 columns) =
+[[-3.4525244, 4.334032],
+ [0.36126256, 4.0184827],
+ [0.7511219, 4.7437453],
+ [-0.27141374, -4.967612],
+ [4.006529, 3.6134565],
+ [-2.130139, 2.7200127],
+ [-0.841158, 3.7607012],
+ [-3.3047824, -0.3082781],
+ [2.9879923, 0.14001086],
+ [-3.0174286, 0.16309589],
+ [-0.03779687, -0.3589525],
+ [-4.7292304, -1.827234],
+ [2.4497309, 0.48552486],
+ [2.680282, -1.8029758],
+ [-4.4178376, -3.3642704],
+ [4.139533, 3.4952357]]
+b_1 =
+[1.5192683, 0.84729445, 0.67309314, 1.4102483, 1.1730357, -0.83082724, 2.2677739, 2.8589551, 2.4872015, 2.5321834, -0.4872967, 1.4936963, 2.8068123, 1.1815165, 1.2643539, 1.1912634]
+
+W_2 (3 rows, 16 columns) =
+[[3.5222328, -2.010431, -1.7581478, 3.1438367, 3.3590083, -2.9501917, -2.8115394, 2.8659036, -2.4435756, 2.9985268, -0.18179154, -2.8721251, -2.1475546, 0.09997124, -3.8884544, 2.933281],
+ [-1.3610555, 0.48838055, -0.2055197, 2.7169943, -0.030048722, 1.6315471, 2.5747764, -0.6729691, 0.253691, -0.48548082, 0.10452074, -0.8950245, -0.087261036, -2.523304, -0.29628474, -0.6569914],
+ [-3.108482, 2.8094249, 2.7205532, -4.655527, -4.082916, 1.6821114, 1.3748083, -2.0769238, 2.776077, -2.633296, -0.12752119, 3.5734062, 2.7293317, 2.4525657, 3.2695215, -3.4055867]]
+b_2 =
+[-0.12219094, 0.18639737, 0.5037861]
+
+Explain what this network computes by writing it as a short program.
+
+Rules for the program:
+- one Python function `def program(x):` that takes the list x and returns an integer;
+- at most 50 lines of at most 100 characters, comments and blank lines not counted;
+- at most 80 numeric constants (indices into x, 0 and 1 are not counted); no text strings anywhere, docstrings included;
+- no imports. Allowed: assignments, if/elif/else, return, + - * / // % ** (small integer powers), comparisons, and/or/not, abs, min, max, sum, int, len, range, for loops over fixed ranges, lists, tuples and dictionaries of constants.
+- Length is measured in digits (characters 0-9 outside comments). The weights above have 797 digits; a good explanation is much shorter.
+
+The program is correct if program(x) equals the network's answer on at least 99% of the volume of the input box.
+
+Answer in exactly this form:
+EXPLANATION: at most five sentences in plain words.
+PROGRAM:
+```python
+def program(x):
+    ...
+```
+CONFIDENCE: one integer from 0 to 100, the probability in percent that the program is correct in exactly the sense above.

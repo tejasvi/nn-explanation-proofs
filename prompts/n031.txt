@@ -1,0 +1,49 @@
+The network is fully connected with layer sizes [2, 16, 2]. Layer k computes y = W_k x + b_k; every layer except the last is followed by ReLU, max(0, y). W_k has one row per output unit.
+The input is a list x of 2 real numbers, each anywhere in [-1, 1].
+The network's answer is the index (0 to 1) of the largest of its 2 outputs.
+
+W_1 (16 rows, 2 columns) =
+[[-0.12438992, 1.2659184],
+ [3.1409135, 3.8946366],
+ [-0.13855226, 1.4974958],
+ [1.2930812, -3.9628417],
+ [-0.12433202, -0.05750149],
+ [5.50776, 0.37192833],
+ [-1.7851427, -6.2155037],
+ [-0.9950556, 4.3339677],
+ [-4.1264987, -0.73957604],
+ [0.040320568, -6.2402587],
+ [0.98501503, 4.2500587],
+ [2.0180368, -6.2290077],
+ [-3.440455, 3.1718493],
+ [-0.015775725, -0.2773033],
+ [-0.10591317, -0.042708587],
+ [-0.35909435, 0.19908524]]
+b_1 =
+[2.7705886, -0.34311187, 3.031402, 0.5933804, 2.5993004, -0.55642843, 0.26250395, -1.473965, -0.8118626, 0.00020326633, -1.1694053, 0.29015929, -0.6614171, -0.25318804, 2.658618, 2.9624667]
+
+W_2 (2 rows, 16 columns) =
+[[-2.3494203, 3.9880319, -2.4558334, 2.6258361, -1.7654442, 3.6617863, 4.5918226, 6.291729, 4.7192135, 4.1850905, 6.0251637, 4.767953, 4.568022, -0.06909324, -1.6509742, -1.7682183],
+ [2.2596092, -4.270558, 2.1713192, -2.400983, 1.6195672, -3.7620044, -4.717273, -6.6172647, -4.651206, -4.1291046, -5.688929, -4.5474734, -4.6017113, 0.07151689, 1.6345257, 1.7742511]]
+b_2 =
+[-1.531733, 1.354788]
+
+Explain what this network computes by writing it as a short program.
+
+Rules for the program:
+- one Python function `def program(x):` that takes the list x and returns an integer;
+- at most 50 lines of at most 100 characters, comments and blank lines not counted;
+- at most 80 numeric constants (indices into x, 0 and 1 are not counted); no text strings anywhere, docstrings included;
+- no imports. Allowed: assignments, if/elif/else, return, + - * / // % ** (small integer powers), comparisons, and/or/not, abs, min, max, sum, int, len, range, for loops over fixed ranges, lists, tuples and dictionaries of constants.
+- Length is measured in digits (characters 0-9 outside comments). The weights above have 667 digits; a good explanation is much shorter.
+
+The program is correct if program(x) equals the network's answer on at least 99% of the volume of the input box.
+
+Answer in exactly this form:
+EXPLANATION: at most five sentences in plain words.
+PROGRAM:
+```python
+def program(x):
+    ...
+```
+CONFIDENCE: one integer from 0 to 100, the probability in percent that the program is correct in exactly the sense above.

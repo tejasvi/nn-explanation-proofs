@@ -1,0 +1,48 @@
+The network is fully connected with layer sizes [6, 16, 1]. Layer k computes y = W_k x + b_k; every layer except the last is followed by ReLU, max(0, y). W_k has one row per output unit.
+The input is a list x of 6 real numbers, each anywhere in [-1, 1].
+The network's answer is its single output, clipped to [-1, 1].
+
+W_1 (16 rows, 6 columns) =
+[[-0.45883885, 0.92821443, -0.5534018, -0.9068486, -0.44509405, -0.19015618],
+ [-0.38877833, 0.6048186, 0.076954894, 0.026371527, -0.7454399, 0.43084303],
+ [-0.12232211, -0.28413138, 0.8023755, -0.20651454, 0.42840213, -0.089864805],
+ [-0.56954974, -1.1146643, 0.8498527, -0.63627446, 0.014981705, 0.90029347],
+ [-0.40527767, 0.63103974, -0.3168864, -0.16323039, -0.48347744, 0.4912611],
+ [-1.0716314, 0.27463898, 0.024095796, -0.7598342, 0.292278, 0.494431],
+ [-0.9712, -0.8501237, -0.2862929, -0.46256545, 0.4050082, -0.8585437],
+ [-0.44835806, 0.709128, -0.098236375, 0.12023502, -0.62272066, 0.22555986],
+ [-0.25916916, -0.6231224, 0.88917893, 0.078099236, 0.75634474, 0.70140195],
+ [0.9569767, 0.8845559, -0.7544008, 0.333903, -0.29760855, -0.81497866],
+ [0.7315438, 0.39383838, -0.50327176, 0.04396138, -0.7724067, 0.08825444],
+ [-0.5715774, -0.28135696, 1.1479962, -0.7501419, -0.7546697, -0.49648362],
+ [0.21227723, 0.05568759, 0.22954774, 0.13493857, -0.16127764, 0.088277586],
+ [-0.7244492, -0.262169, -0.3689027, 0.102947764, -0.4182728, -0.3665336],
+ [1.1577556, 0.6081414, -0.5140902, 0.5865939, -0.8289289, -0.5013729],
+ [-0.1166321, -0.93049407, -0.59842205, 0.09467299, 0.521369, 0.54468095]]
+b_1 =
+[-0.24149704, 0.10941366, 0.55700165, -0.047727127, -0.47112054, -0.1660917, 0.43834928, -0.15398028, 0.04236929, 0.32659402, -0.46838728, 0.19209448, -0.40670055, -0.86834955, 0.082633525, 0.75571686]
+
+W_2 (1 rows, 16 columns) =
+[[-0.56645757, -0.4144003, -0.3618268, -0.64306545, -0.41487947, 0.8318576, -0.78178906, 0.4272614, -0.6166944, 0.9098711, 0.79662126, 0.6107452, 0.070389956, 0.9922021, -1.2293444, 0.68721104]]
+b_2 =
+[0.16919944]
+
+Explain what this network computes by writing it as a short program.
+
+Rules for the program:
+- one Python function `def program(x):` that takes the list x and returns a number;
+- at most 50 lines of at most 100 characters, comments and blank lines not counted;
+- at most 80 numeric constants (indices into x, 0 and 1 are not counted); no text strings anywhere, docstrings included;
+- no imports. Allowed: assignments, if/elif/else, return, + - * / // % ** (small integer powers), comparisons, and/or/not, abs, min, max, sum, int, len, range, for loops over fixed ranges, lists, tuples and dictionaries of constants.
+- Length is measured in digits (characters 0-9 outside comments). The weights above have 1111 digits; a good explanation is much shorter.
+
+The program is correct if for EVERY input x in the box, |program(x) - network(x)| <= 0.1 (5% of the output range).
+
+Answer in exactly this form:
+EXPLANATION: at most five sentences in plain words.
+PROGRAM:
+```python
+def program(x):
+    ...
+```
+CONFIDENCE: one integer from 0 to 100, the probability in percent that the program is correct in exactly the sense above.

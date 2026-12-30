@@ -1,0 +1,1 @@
+You read neural networks from their weights. You have no tools in this task: reason from the numbers you are given.
